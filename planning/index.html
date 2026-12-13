@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planning de révision</title><style>
+:root{--bg:#f7f5f1;--ink:#23201c;--mut:#7a736c;--bleu:#2f6f8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 12px 0}
+h1{font-size:20px;margin:2px 0 2px}p.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #d9d3cb;background:#fff;font-size:15px;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:10px}
+th,td{padding:8px 7px;vertical-align:top;border-bottom:1px solid #ece7e0;font-size:13px;text-align:left}
+th{background:#efeae3;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#5c554e}
+td.j{font-weight:700;white-space:nowrap;width:64px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;margin:1px 2px 1px 0}
+.eco{background:#e3edf3;color:#1f4f66}.mus{background:#f3e6d6;color:#6b451c}
+.slot{display:flex;gap:6px;align-items:flex-start;margin:3px 0}
+.slot input{margin-top:3px;flex:none}.slot b{font-weight:600}
+.done b{text-decoration:line-through;color:#9a938c}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 14px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar button{border:1px solid #d9d3cb;background:#fff;border-radius:9px;padding:8px 12px;font-size:13px}
+.empty{color:#9a938c;font-size:12px}
+</style></head><body>
+<h1>Planning de révision</h1><p class="sub">École, musique et révisions · rien après 20h30</p>
+<div class="tabs"><button id="tM">Meryem</button><button id="tY">Youness</button></div>
+<div id="app"></div>
+<div class="bar"><span id="prog"></span><button id="prt">Imprimer</button></div>
+<script>
+var D={};
+var JOURS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+var cur="m";
+function key(c,j,i){return "plan-"+c+"-"+j+"-"+i}
+function on(c,j,i){return localStorage.getItem(key(c,j,i))==="1"}
+function render(){
+ document.getElementById("tM").className=(cur==="m"?"on":"");document.getElementById("tY").className=(cur==="y"?"on":"");
+ var d=D[cur], h='<table><tr><th>Jour</th><th>École</th><th>Musique</th><th>Révisions</th></tr>';
+ JOURS.forEach(function(j){
+  var eco=(d.ecole[j]||[]).map(function(x){return '<span class="tag eco">'+x[0]+" "+x[1]+"</span>"}).join("");
+  if(!eco)eco='<span class="empty">—</span>';
+  var mus=(d.musique[j]||[]).map(function(x){return '<span class="tag mus">'+x[0]+" "+x[1]+"</span>"}).join("");
+  if(!mus)mus='<span class="empty">—</span>';
+  var rev=(d.rev[j]||[]).map(function(x,i){
+   var k=key(cur,j,i), ck=on(cur,j,i);
+   return '<label class="slot'+(ck?" done":"")+'"><input type="checkbox" data-c="'+cur+'" data-j="'+j+'" data-i="'+i+'"'+(ck?" checked":"")+'><span><b>'+x[0]+'</b> '+x[1]+'</span></label>';
+  }).join("");
+  h+='<tr><td class="j">'+j.slice(0,3)+'</td><td>'+eco+'</td><td>'+mus+'</td><td>'+rev+'</td></tr>';
+ });
+ h+='</table>';
+ document.getElementById("app").innerHTML=h;
+ var tot=0,fai=0;
+ JOURS.forEach(function(j){(d.rev[j]||[]).forEach(function(_,i){tot++;if(on(cur,j,i))fai++})});
+ document.getElementById("prog").textContent=fai+" faite(s) sur "+tot+" · "+d.nom+" ("+d.niveau+")";
+}
+document.addEventListener("change",function(e){
+ var t=e.target;
+ if(t&&t.dataset&&t.dataset.j){
+  localStorage.setItem(key(t.dataset.c,t.dataset.j,t.dataset.i),t.checked?"1":"0");
+  render();
+ }
+});
+document.getElementById("tM").onclick=function(){cur="m";render()};
+document.getElementById("tY").onclick=function(){cur="y";render()};
+document.getElementById("prt").onclick=function(){window.print()};
+render();
+</script></body></html>
