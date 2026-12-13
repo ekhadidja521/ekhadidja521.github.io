@@ -90,4 +90,53 @@ D.y={"nom":"Youness","niveau":"2de · lycée La Bruyère","ecole":{"Lundi":[["8h
 D.m.rev={"Lundi":[["18h10","Devoirs : maths, technologie"],["19h15","Musique : technique + morceau"]],"Mardi":[["17h00","Devoirs : français, physique"],["18h05","Musique : lecture de notes"]],"Mercredi":[["15h15","Devoirs : anglais, français"],["16h20","Musique : préparation orchestre"]],"Jeudi":[["16h15","Devoirs : espagnol, maths"],["17h20","Musique : quatuor"]],"Vendredi":[["18h10","Devoirs : SVT, physique"],["19h15","Musique : morceau"]],"Samedi":[["10h00","Révision : histoire-géo"],["11h05","Musique : gamme et justesse"]],"Dimanche":[["10h00","Musique : morceau + écoute"]]};
 D.y.rev={"Lundi":[["17h00","Devoirs : histoire-géo, espagnol"],["18h05","Musique : technique"]],"Mardi":[["18h00","Devoirs : physique, anglais"],["19h05","Musique : morceau"]],"Mercredi":[["18h25","Devoirs : français, histoire-géo"],["19h30","Musique : lecture et rythme"]],"Jeudi":[["17h30","Devoirs : maths, histoire-géo"],["18h35","Musique : morceau conservatoire"]],"Vendredi":[["17h10","Devoirs : SVT, physique"],["18h15","Musique : gamme et justesse"]],"Samedi":[["10h00","Révision : maths"],["11h05","Musique : morceau + écoute"]],"Dimanche":[["10h00","Musique : morceau + écoute"]]};
 render();
+(function(){
+var MAT=["maths","mathématiques","français","anglais","espagnol","histoire","géographie","svt","physique","chimie","technologie","arts","musique","eps","latin","ses","philosophie"];
+function load(){try{return JSON.parse(localStorage.getItem("dev-"+cur)||"[]")}catch(e){return []}}
+function save(a){localStorage.setItem("dev-"+cur,JSON.stringify(a))}
+function plan(due){
+var idx=JOURS.map(function(x){return x.toLowerCase()}).indexOf(due);
+if(idx<0)return "à placer";
+for(var s=1;s<=4;s++){var d=JOURS[((idx-s)%7+7)%7];var r=(D[cur].rev[d]||[]);if(r.length)return d}
+return "à placer";
+}
+function parse(t){
+var out=[];
+t.split(/\n+/).forEach(function(l){
+ l=l.trim();if(l.length<4)return;
+ var low=l.toLowerCase(),due="";
+ for(var i=0;i<JOURS.length;i++){if(low.indexOf(JOURS[i].toLowerCase())>=0){due=JOURS[i].toLowerCase();break}}
+ var mat="Autre";
+ for(var k=0;k<MAT.length;k++){if(low.indexOf(MAT[k])>=0){mat=MAT[k];break}}
+ out.push({t:l,mat:mat,due:due});
+});
+return out;
+}
+function view(){
+var d=D[cur],list=load(),h='<div style="background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:10px">';
+h+='<p class="sub" style="margin:0 0 6px">Collez la liste Pronote, une ligne par devoir, avec le jour de remise (lundi, mardi…).</p>';
+h+='<textarea id="dv" rows="4" style="width:100%;border:1px solid #d9d3cb;border-radius:9px;padding:8px;font-size:13px;font-family:inherit"></textarea>';
+h+='<div style="display:flex;gap:8px;margin-top:8px"><button id="dvAdd" style="flex:1;padding:9px;border-radius:9px;border:1px solid #2f6f8f;background:#2f6f8f;color:#fff;font-size:14px">Ajouter au planning</button><button id="dvClr" style="padding:9px 12px;border-radius:9px;border:1px solid #d9d3cb;background:#fff">Vider</button></div></div>';
+if(list.length){
+ h+='<table><tr><th>Pour</th><th>Devoir</th><th>Prévu le</th></tr>';
+ list.forEach(function(x,i){
+  h+='<tr><td class="j">'+(x.due?x.due.slice(0,3):"—")+'</td><td>'+x.t+'<span class="h">'+x.mat+'</span></td><td>'+plan(x.due)+' <button data-del="'+i+'" style="border:0;background:none;color:#9a938c;font-size:15px">×</button></td></tr>';
+ });
+ h+='</table>';
+}else{h+='<p class="empty" style="text-align:center;padding:14px">Aucun devoir enregistré pour '+d.nom+'.</p>'}
+document.getElementById("app").innerHTML=h;
+document.getElementById("prog").textContent="Devoirs de "+d.nom+" · "+list.length+" enregistré(s)";
+var add=document.getElementById("dvAdd");
+add.onclick=function(){
+ var t=document.getElementById("dv").value;if(!t.trim())return;
+ var a=load().concat(parse(t));save(a);view();
+};
+document.getElementById("dvClr").onclick=function(){if(confirm("Effacer la liste des devoirs ?")){save([]);view()}};
+Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+ b.onclick=function(){var a=load();a.splice(+b.dataset.del,1);save(a);view()};
+});
+}
+var btn=document.getElementById("tD");
+if(btn){btn.onclick=function(){view()}}
+})();
 </script></body></html>
