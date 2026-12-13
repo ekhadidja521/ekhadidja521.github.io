@@ -22,7 +22,35 @@ td.j{font-weight:700;white-space:nowrap;width:64px}
 <div id="app"></div>
 <div class="bar"><span id="prog"></span><button id="prt">Imprimer</button></div>
 <script>
-var D={"m":{"nom":"Meryem","niveau":"4e · collège Jules Ferry","ecole":{"Lundi":[["8h30","Mathématiques"],["9h25","Technologie"],["10h35","Français"],["11h30","Espagnol LV2"],["13h30","EPS"],["15h35","Histoire-Géo"],["16h30","Anglais LV1"]],"Mardi":[["8h30","Français"],["9h25","Arts plastiques"],["10h35","Technologie"],["11h30","Physique-Chimie"],["13h30","Histoire-Géo"],["15h35","Anglais LV1"]],"Mercredi":[["8h30","Anglais LV1"],["9h25","Français"],["10h35","EPS"]],"Jeudi":[["8h30","Espagnol LV2"],["9h25","Mathématiques"],["10h35","Histoire-Géo"],["11h30","Français"]],"Vendredi":[["8h30","Éducation musicale"],["9h25","Mathématiques"],["10h35","Mathématiques"],["11h30","Espagnol LV2"],["13h30","SVT"],["15h35","Physique-Chimie"],["16h30","Anglais LV1"]]},"musique":{"Mercredi":[["13h15","FM conservatoire"],["18h00","Orchestre symphonique"]],"Jeudi":[["13h10","Conservatoire"],["14h00","Orchestre CHAM"],["15h00","Quatuor CHAM"]]},"rev":{"Lundi":[["17h55","Devoirs : mathématiques, technologie"],["19h00","Musique : technique 20 min + morceau"]],"Mardi":[["17h00","Devoirs : français, physique-chimie"],["18h05","Musique : lecture de notes 15 min"]],"Mercredi":[["14h50","Devoirs : anglais, français"],["15h55","Musique : préparation orchestre"]],"Jeudi":[["16h20","Devoirs : espagnol, mathématiques"],["17h25","Musique : quatuor, passages difficiles"]],"Vendredi":[["17h55","Devoirs : SVT, physique-chimie"],["19h00","Musique : morceau, 20 min"]],"Samedi":[["10h00","Révision de la semaine : histoire-géo"],["11h05","Musique : gamme et justesse"]],"Dimanche":[["10h00","Musique : morceau + écoute"]]}},"y":{"nom":"Youness","niveau":"2de · lycée La Bruyère","ecole":{"Lundi":[["8h00","Histoire-Géo"],["10h00","EPS"],["13h30","Regards scolaires"],["15h00","Espagnol LV2"]],"Mardi":[["8h00","Anglais LV1"],["9h00","Physique-Chimie"],["10h00","Culture pratique musicale"]],"Mercredi":[["8h00","Atelier artistique"],["9h00","Histoire-Géo"],["10h00","Français"]],"Jeudi":[["8h00","Histoire-Géo"],["9h00","Mathématiques"]],"Vendredi":[["8h00","Anglais LV1"],["9h00","Français"],["13h30","Espagnol LV2"],["14h30","Physique-Chimie"],["15h30","SVT"]]},"musique":{"Mardi":[["14h15","Orchestre"],["15h45","Chorale"]],"Jeudi":[["13h45","Conservatoire (E.M.)"]]},"rev":{"Lundi":[["16h25","Devoirs : histoire-géo, espagnol"],["17h30","Musique : technique 20 min"]],"Mardi":[["17h00","Devoirs : physique-chimie, anglais"],["18h05","Musique : morceau après orchestre"]],"Mercredi":[["14h00","Devoirs : français, histoire-géo"],["15h05","Musique : lecture et rythme"]],"Jeudi":[["15h55","Devoirs : mathématiques, histoire-géo"],["17h00","Musique : morceau du conservatoire"]],"Vendredi":[["16h55","Devoirs : SVT, physique-chimie"],["18h00","Musique : gamme et justesse"]],"Samedi":[["10h00","Révision de la semaine : maths"],["11h05","Musique : morceau + écoute"]],"Dimanche":[["10h00","Musique : morceau + écoute"]]}}};
+var D={
+"m":{"nom":"Meryem","niveau":"4e · collège Jules Ferry","ecole":{
+"Lundi":[["8h30","Maths"],["9h25","Technologie"],["10h35","Français"],["11h30","Espagnol"],["13h30","EPS"],["15h35","Histoire-Géo"],["16h30","Anglais"]],
+"Mardi":[["8h30","Français"],["9h25","Arts plastiques"],["10h35","Technologie"],["11h30","Physique-Chimie"],["13h30","Histoire-Géo"],["15h35","Anglais"]],
+"Mercredi":[["8h30","Anglais"],["9h25","Français"],["10h35","EPS"]],
+"Jeudi":[["8h30","Espagnol"],["9h25","Maths"],["10h35","Histoire-Géo"],["11h30","Français"]],
+"Vendredi":[["8h30","Éducation musicale"],["9h25","Maths"],["10h35","Maths"],["11h30","Espagnol"],["13h30","SVT"],["15h35","Physique-Chimie"],["16h30","Anglais"]]},
+"musique":{"Mercredi":[["13h15","FM conservatoire"],["18h00","Orchestre symphonique"]],"Jeudi":[["13h10","Conservatoire"],["14h00","Orchestre CHAM"],["15h00","Quatuor CHAM"]]},
+"rev":{"Lundi":[["17h55","Devoirs : maths, technologie"],["19h00","Musique : technique + morceau"]],
+"Mardi":[["17h00","Devoirs : français, physique"],["18h05","Musique : lecture de notes"]],
+"Mercredi":[["14h50","Devoirs : anglais, français"],["15h55","Musique : préparation orchestre"]],
+"Jeudi":[["16h20","Devoirs : espagnol, maths"],["17h25","Musique : quatuor"]],
+"Vendredi":[["17h55","Devoirs : SVT, physique"],["19h00","Musique : morceau"]],
+"Samedi":[["10h00","Révision : histoire-géo"],["11h05","Musique : gamme et justesse"]],
+"Dimanche":[["10h00","Musique : morceau + écoute"]]}},
+"y":{"nom":"Youness","niveau":"2de · lycée La Bruyère","ecole":{
+"Lundi":[["8h00","Histoire-Géo"],["10h00","EPS"],["13h30","Regards scolaires"],["15h00","Espagnol"]],
+"Mardi":[["8h00","Anglais"],["9h00","Physique-Chimie"],["10h00","Culture musicale"]],
+"Mercredi":[["8h00","Atelier artistique"],["9h00","Histoire-Géo"],["10h00","Français"]],
+"Jeudi":[["8h00","Histoire-Géo"],["9h00","Maths"]],
+"Vendredi":[["8h00","Anglais"],["9h00","Français"],["13h30","Espagnol"],["14h30","Physique-Chimie"],["15h30","SVT"]]},
+"musique":{"Mardi":[["14h15","Orchestre"],["15h45","Chorale"]],"Jeudi":[["13h45","Conservatoire (E.M.)"]]},
+"rev":{"Lundi":[["16h25","Devoirs : histoire-géo, espagnol"],["17h30","Musique : technique"]],
+"Mardi":[["17h00","Devoirs : physique, anglais"],["18h05","Musique : morceau"]],
+"Mercredi":[["14h00","Devoirs : français, histoire-géo"],["15h05","Musique : lecture et rythme"]],
+"Jeudi":[["15h55","Devoirs : maths, histoire-géo"],["17h00","Musique : morceau conservatoire"]],
+"Vendredi":[["16h55","Devoirs : SVT, physique"],["18h00","Musique : gamme et justesse"]],
+"Samedi":[["10h00","Révision : maths"],["11h05","Musique : morceau + écoute"]],
+"Dimanche":[["10h00","Musique : morceau + écoute"]]}}};
 var JOURS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
 var cur="m";
 function key(c,j,i){return "plan-"+c+"-"+j+"-"+i}
@@ -57,6 +85,5 @@ document.addEventListener("change",function(e){
 document.getElementById("tM").onclick=function(){cur="m";render()};
 document.getElementById("tY").onclick=function(){cur="y";render()};
 document.getElementById("prt").onclick=function(){window.print()};
-D.m={"nom":"Meryem","niveau":"4e · collège Jules Ferry","ecole":{"Lundi":[["8h30","Maths"],["9h25","Technologie"],["10h35","Français"],["11h30","Espagnol"],["13h30","EPS"],["15h35","Histoire-Géo"],["16h30","Anglais"]],"Mardi":[["8h30","Français"],["9h25","Arts plastiques"],["10h35","Technologie"],["11h30","Physique-Chimie"],["13h30","Histoire-Géo"],["15h35","Anglais"]],"Mercredi":[["8h30","Anglais"],["9h25","Français"],["10h35","EPS"]],"Jeudi":[["8h30","Espagnol"],["9h25","Maths"],["10h35","Histoire-Géo"],["11h30","Français"]],"Vendredi":[["8h30","Éducation musicale"],["9h25","Maths"],["10h35","Maths"],["11h30","Espagnol"],["13h30","SVT"],["15h35","Physique-Chimie"],["16h30","Anglais"]]},"musique":{"Mercredi":[["13h15","FM conservatoire"],["18h00","Orchestre symphonique"]],"Jeudi":[["13h10","Conservatoire"],["14h00","Orchestre CHAM"],["15h00","Quatuor CHAM"]]},"rev":{"Lundi":[["17h55","Devoirs : maths, technologie"],["19h00","Musique : technique + morceau"]],"Mardi":[["17h00","Devoirs : français, physique"],["18h05","Musique : lecture de notes"]],"Mercredi":[["14h50","Devoirs : anglais, français"],["15h55","Musique : préparation orchestre"]],"Jeudi":[["16h20","Devoirs : espagnol, maths"],["17h25","Musique : quatuor"]],"Vendredi":[["17h55","Devoirs : SVT, physique"],["19h00","Musique : morceau"]],"Samedi":[["10h00","Révision : histoire-géo"],["11h05","Musique : gamme et justesse"]],"Dimanche":[["10h00","Musique : morceau + écoute"]]}};
 render();
 </script></body></html>
